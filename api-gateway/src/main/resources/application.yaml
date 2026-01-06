@@ -1,0 +1,38 @@
+server:
+  port: 8701
+
+
+jwt:
+  secret: 8cc09e57beabb7e4db0ea99dd6f9b70ba3e7df7d087621305dc48235b4c705dd
+  expirationMs: 3600000
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8700/eureka
+
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      routes:
+        - id: auth-service
+          uri: lb://auth-service
+          predicates:
+            - Path=/api/v1/auth/**
+        - id: question-service
+          uri: lb://question-service
+          predicates:
+              - Path=/api/v1/topics/**
+          filters:
+            - name: TeacherAuthorizeFilter
+        - id: question-service-question
+          uri: lb://question-service
+          predicates:
+            - Path=/api/v1/questions/**
+
+
+
+
